@@ -40,23 +40,55 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#fff;height:28
 </head>
 <body>
 <style>
-#splash{position:fixed;inset:0;z-index:100;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .6s ease,visibility .6s}
+#splash{position:fixed;inset:0;z-index:100;background:#050505;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s;overflow:hidden}
 #splash.out{opacity:0;visibility:hidden}
-.sp-st{position:relative;width:180px;height:180px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-#splash.out .sp-st{transform:scale(1.35)}
-.sp-h{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#3d5cff59 0,#3d5cff1f 35%,#3d5cff00 68%);opacity:0;animation:spH 1.6s .3s ease forwards}
-@keyframes spH{to{opacity:1}}
-.sp-o{position:absolute;border-radius:50%;left:50%;top:50%}
-.sp-b{width:150px;height:150px;margin:-75px;background:radial-gradient(circle at 34% 28%,#fff 0,#9fb3ff 14%,#3d5cff 50%,#0d1660 100%);animation:spB 1.7s cubic-bezier(.6,0,.2,1) both}
-.sp-l{width:84px;height:84px;margin:-42px;background:radial-gradient(circle at 34% 28%,#fff 0,#f4ff9a 16%,#c6f432 55%,#4c6100 100%);animation:spL 1.7s cubic-bezier(.6,0,.2,1) both}
-@keyframes spB{0%{transform:translate(60px,60px) scale(0)}35%{transform:translate(28px,28px) scale(1)}75%{transform:translate(0,0) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
-@keyframes spL{0%{transform:translate(-60px,-60px) scale(0)}30%{transform:translate(-46px,-46px) scale(1)}75%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(0,0) scale(0);opacity:0}}
-.sp-w{font-family:var(--f);font-size:40px;font-weight:500;letter-spacing:-1.5px;opacity:0;animation:spW .8s .9s ease forwards}
-.sp-w i{font-style:normal;color:#c6f432}
-@keyframes spW{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#3d5cff38 0,#3d5cff12 30%,#3d5cff00 55%);opacity:0;transition:opacity 2s ease 1.5s}
+#splash.play::before{opacity:1}
+#splash .lg{position:relative;font:600 clamp(130px,36vw,240px)/1 'Geist',system-ui,sans-serif;letter-spacing:-.04em;color:#f4f4f2;opacity:0;display:flex;align-items:baseline}
+#splash.play .lg{opacity:1}
+#splash .lt{display:inline-block;transform-origin:50% 100%}
+#splash .ld{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#f4ff9a 16%,#c6f432 55%,#4c6100 100%);margin-left:.04em;transform-origin:50% 100%;opacity:0}
+#splash.play .lt{animation:pxT 4.6s both}
+#splash.play .ld{animation:pxD 4.6s both}
+@keyframes pxT{
+0%{opacity:0;transform:translate(-1.1em,0)}
+3%{opacity:1;transform:translate(-1.1em,0) scale(1.15,.85);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+10%{transform:translate(-.85em,-.5em) scale(.92,1.1) rotate(6deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+16%{transform:translate(-.6em,0) scale(1.2,.8);animation-timing-function:ease-out}
+18%{transform:translate(-.6em,0) scale(1.12,.88);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+24%{transform:translate(-.33em,-.42em) scale(.93,1.08) rotate(6deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+30%{transform:translate(-.08em,0) scale(1.18,.82);animation-timing-function:ease-out}
+32%{transform:translate(-.08em,0) scale(1.1,.9);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+37%{transform:translate(0,-.25em) scale(.95,1.06) rotate(4deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+42%{transform:translate(0,0) scale(1.14,.86);animation-timing-function:ease-out}
+47%{transform:none;animation-timing-function:ease-in-out}
+52%{transform:rotate(-9deg);animation-timing-function:ease-in-out}
+58%{transform:rotate(-5deg);animation-timing-function:ease-in-out}
+63%{transform:rotate(9deg);animation-timing-function:ease-in-out}
+72%{transform:rotate(7deg);animation-timing-function:ease-in-out}
+79%{transform:none;animation-timing-function:ease-out}
+85%{transform:scale(1.06,.94);animation-timing-function:ease-out}
+90%,100%{opacity:1;transform:none}}
+@keyframes pxD{
+0%,44%{opacity:0;transform:translate(.65em,-3.5em)}
+45%{opacity:1;transform:translate(.65em,-3.5em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+53%{transform:translate(.65em,0) scale(1.45,.6);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+57%{transform:translate(.65em,-.7em) scale(.9,1.1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+61%{transform:translate(.65em,0) scale(1.3,.7);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+64%{transform:translate(.65em,-.22em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+67%{transform:translate(.65em,0) scale(1.15,.85);animation-timing-function:ease-out}
+71%{transform:translate(.65em,0);animation-timing-function:ease-out}
+74%{transform:translate(.65em,0) scale(1.3,.72);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+80%{transform:translate(.32em,-.65em) scale(.9,1.12) rotate(-18deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+85%{transform:translate(0,0) scale(1.4,.65);animation-timing-function:ease-out}
+89%{transform:translate(0,-.08em) scale(.95,1.05);animation-timing-function:ease-in-out}
+93%,100%{opacity:1;transform:none}}
 </style>
-<div id="splash"><div class="sp-st"><div class="sp-h"></div><div class="sp-o sp-b"></div><div class="sp-o sp-l"></div></div><div class="sp-w">horas<i>.</i></div></div>
-<script>setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');setTimeout(()=>s.remove(),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100)</script>
+<div id="splash" aria-hidden="true"><div class="lg"><span class="lt">h</span><span class="ld"></span></div></div>
+<script>(()=>{const s=document.getElementById("splash");let done=false;const end=()=>{if(done)return;done=true;s.classList.add("out");setTimeout(()=>s.remove(),700)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(end,300);return}
+const go=()=>{if(s.classList.contains("play"))return;s.classList.add("play");setTimeout(end,4600+900)};
+s.onclick=end;(document.fonts&&document.fonts.load?Promise.race([document.fonts.load("600 100px 'Geist'"),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(go,go);setTimeout(end,8000)})()</script>
 
 <!-- ================= INICIO ================= -->
 <style>
