@@ -50,6 +50,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#fff;height:28
 #splash .ld{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#f4ff9a 16%,#c6f432 55%,#4c6100 100%);margin-left:.04em;transform-origin:50% 100%;opacity:0}
 #splash.play .lt{animation:pxT 4.6s both}
 #splash.play .ld{animation:pxD 4.6s both}
+@media (prefers-reduced-motion:reduce){#splash.play .lt{animation:pxT 4.6s both!important}#splash.play .ld{animation:pxD 4.6s both!important}#splash{transition:opacity .6s ease,visibility .6s!important}}
 @keyframes pxT{
 0%{opacity:0;transform:translate(-1.1em,0)}
 3%{opacity:1;transform:translate(-1.1em,0) scale(1.15,.85);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
@@ -86,7 +87,6 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#fff;height:28
 </style>
 <div id="splash" aria-hidden="true"><div class="lg"><span class="lt">h</span><span class="ld"></span></div></div>
 <script>(()=>{const s=document.getElementById("splash");let done=false;const end=()=>{if(done)return;done=true;s.classList.add("out");setTimeout(()=>s.remove(),700)};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(end,300);return}
 const go=()=>{if(s.classList.contains("play"))return;s.classList.add("play");setTimeout(end,4600+900)};
 s.onclick=end;(document.fonts&&document.fonts.load?Promise.race([document.fonts.load("600 100px 'Geist'"),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(go,go);setTimeout(end,8000)})()</script>
 
@@ -563,7 +563,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 {
 const CFG=window.HORAS_CONFIG||{},$=id=>document.getElementById(id);
 const sync=m=>{$('sync').textContent=m};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}
 if(CFG.url&&window.supabase){
   const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true}});
   let on=false,t;
