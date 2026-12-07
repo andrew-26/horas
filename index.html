@@ -42,17 +42,20 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#fff;height:28
 <style>
 #splash{position:fixed;inset:0;z-index:100;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .6s ease,visibility .6s}
 #splash.out{opacity:0;visibility:hidden}
-.sp-st{position:relative;width:180px;height:180px}
+.sp-st{position:relative;width:180px;height:180px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#splash.out .sp-st{transform:scale(1.35)}
+.sp-h{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#3d5cff59 0,#3d5cff1f 35%,#3d5cff00 68%);opacity:0;animation:spH 1.6s .3s ease forwards}
+@keyframes spH{to{opacity:1}}
 .sp-o{position:absolute;border-radius:50%;left:50%;top:50%}
-.sp-b{width:150px;height:150px;margin:-75px;background:radial-gradient(circle at 34% 28%,#fff 0,#9fb3ff 14%,#3d5cff 50%,#0d1660 100%);box-shadow:0 0 90px #3d5cffaa;animation:spB 1.7s cubic-bezier(.6,0,.2,1) both}
-.sp-l{width:84px;height:84px;margin:-42px;background:radial-gradient(circle at 34% 28%,#fff 0,#f4ff9a 16%,#c6f432 55%,#4c6100 100%);box-shadow:0 0 50px #c6f43299;animation:spL 1.7s cubic-bezier(.6,0,.2,1) both}
+.sp-b{width:150px;height:150px;margin:-75px;background:radial-gradient(circle at 34% 28%,#fff 0,#9fb3ff 14%,#3d5cff 50%,#0d1660 100%);animation:spB 1.7s cubic-bezier(.6,0,.2,1) both}
+.sp-l{width:84px;height:84px;margin:-42px;background:radial-gradient(circle at 34% 28%,#fff 0,#f4ff9a 16%,#c6f432 55%,#4c6100 100%);animation:spL 1.7s cubic-bezier(.6,0,.2,1) both}
 @keyframes spB{0%{transform:translate(60px,60px) scale(0)}35%{transform:translate(28px,28px) scale(1)}75%{transform:translate(0,0) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
 @keyframes spL{0%{transform:translate(-60px,-60px) scale(0)}30%{transform:translate(-46px,-46px) scale(1)}75%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(0,0) scale(0);opacity:0}}
 .sp-w{font-family:var(--f);font-size:40px;font-weight:500;letter-spacing:-1.5px;opacity:0;animation:spW .8s .9s ease forwards}
 .sp-w i{font-style:normal;color:#c6f432}
 @keyframes spW{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
-<div id="splash"><div class="sp-st"><div class="sp-o sp-b"></div><div class="sp-o sp-l"></div></div><div class="sp-w">horas<i>.</i></div></div>
+<div id="splash"><div class="sp-st"><div class="sp-h"></div><div class="sp-o sp-b"></div><div class="sp-o sp-l"></div></div><div class="sp-w">horas<i>.</i></div></div>
 <script>setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');setTimeout(()=>s.remove(),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100)</script>
 
 <!-- ================= INICIO ================= -->
